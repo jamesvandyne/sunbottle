@@ -109,6 +109,16 @@ Sunbottle can also be used to scrape historical data. You can do so by running t
 $ python manage.py scrape_everything 2022-10-18
 ```
 
+# Running tests
+
+Tests live in `src/tests` and run with [pytest](https://docs.pytest.org/) and [pytest-django](https://pytest-django.readthedocs.io/). They don't need Firefox or a Sharp login, because the scrape tests use fake retrievers. Test dependencies are in `requirements-dev.txt`, so they stay out of the production image.
+
+```
+$ cd src
+$ pip install -r requirements-dev.txt
+$ SECRET_KEY=test pytest
+```
+
 # Plugins
 
 To add support for your own system to Sunbottle, you'll need to implement 3 Retriever sub-classes:

@@ -1,0 +1,10 @@
+-r requirements.txt
+
+# Test dependencies (not installed in the production image)
+factory_boy==3.3.3
+Faker==40.63.0
+iniconfig==2.3.1
+pluggy==1.7.0
+Pygments==2.21.0
+pytest==9.2.0
+pytest-django==4.14.0

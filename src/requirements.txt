@@ -10,7 +10,7 @@ attrs==26.1.0
     #   trio
 certifi==2026.11.20
     # via selenium
-django==5.2.19
+django==6.1.3
     # via
     #   -r requirements.in
     #   django-qsstats-magic

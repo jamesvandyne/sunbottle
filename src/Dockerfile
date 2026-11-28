@@ -15,12 +15,13 @@ RUN pip3 install -r requirements.txt
 COPY . .
 
 ENV DJANGO_SETTINGS_MODULE "sunbottle.settings"
-ENV DJANGO_SECRET_KEY "this is a secret key for building purposes"
 
 RUN mkdir -p /opt/sunbottle/data
 RUN mkdir -p /opt/sunbottle/.wdm
 RUN chown -R www-data:www-data /opt/sunbottle
 
-RUN python3 manage.py collectstatic --noinput
+# collectstatic needs some SECRET_KEY to load settings. Scope a placeholder to this step only,
+# so the image never ships with a default key; the real one comes from the SECRET_KEY secret at runtime.
+RUN SECRET_KEY="build-only-placeholder" python3 manage.py collectstatic --noinput
 
 CMD uwsgi --ini sunbottle/interfaces/public/uwsgi.ini

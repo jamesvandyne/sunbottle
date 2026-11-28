@@ -49,7 +49,7 @@ $ python3 -c "import secrets; print(secrets.token_urlsafe())"
 Set the following secrets: 
 
 ```
-$ flyctl secrets set DJANGO_SECRET_KEY=<my_secret key>
+$ flyctl secrets set SECRET_KEY=<my_secret key>
 $ flyctl secrets set SHARP_LOGIN_MEMBERID=<my_member_id>
 $ flyctl secrets set SHARP_LOGIN_PASSWORD=<strong_password_here>
 $ flyctl secrets set ALLOWED_HOSTS=<my_domain>

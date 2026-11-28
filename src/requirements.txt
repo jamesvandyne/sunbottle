@@ -1,5 +1,5 @@
 arrow==1.3.0
-asgiref==3.7.2
+asgiref==3.13.0
 async-generator==1.10
 attrs==22.1.0
 beautifulsoup4==4.11.1
@@ -7,9 +7,9 @@ black==22.10.0
 certifi==2022.9.24
 charset-normalizer==2.1.1
 click==8.1.3
-Django==4.2.2
-django-qsstats-magic==1.1.0
-djangorestframework==3.14.0
+Django==5.2.19
+django-qsstats-magic==3.0.0
+djangorestframework==3.18.3
 envparse==0.2.0
 exceptiongroup==1.0.0rc9
 h11==0.14.0
@@ -30,7 +30,7 @@ six==1.16.0
 sniffio==1.3.0
 sortedcontainers==2.4.0
 soupsieve==2.3.2.post1
-sqlparse==0.4.3
+sqlparse==0.6.1
 tomli==2.0.1
 tqdm==4.64.1
 trio==0.22.0

@@ -4,6 +4,7 @@ factory_boy factories for the electricity models.
 Defaults are deterministic: readings are spaced 15 minutes apart from a fixed start, so unique
 `occurred_at` constraints never collide. Tests that care about a value pass it explicitly.
 """
+
 import datetime
 import decimal
 

@@ -1,6 +1,7 @@
 """
 Exercise the scrape → record path with fake retrievers, so no browser or Sharp login is needed.
 """
+
 import datetime
 import decimal
 from unittest import mock

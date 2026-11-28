@@ -27,15 +27,15 @@ django==5.2.19
     #   -r requirements.in
     #   django-qsstats-magic
     #   djangorestframework
+django-environ==0.14.0
+    # via
+    #   -c requirements.txt
+    #   -r requirements.in
 django-qsstats-magic==3.0.0
     # via
     #   -c requirements.txt
     #   -r requirements.in
 djangorestframework==3.18.3
-    # via
-    #   -c requirements.txt
-    #   -r requirements.in
-envparse==0.2.0
     # via
     #   -c requirements.txt
     #   -r requirements.in

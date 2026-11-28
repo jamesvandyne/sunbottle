@@ -13,12 +13,20 @@ import datetime
 import decimal
 from pathlib import Path
 
-from envparse import env
-
-env.read_envfile()
+import environ
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
+
+env = environ.Env()
+
+# Load the nearest .env file, looking next to this file and then up through parent directories
+# (e.g. src/.env, or /app/.env in the Docker image). Variables already in the environment win.
+_settings_dir = Path(__file__).resolve().parent
+for _directory in (_settings_dir, *_settings_dir.parents):
+    if (_directory / ".env").is_file():
+        environ.Env.read_env(_directory / ".env")
+        break
 
 
 # Quick-start development settings - unsuitable for production

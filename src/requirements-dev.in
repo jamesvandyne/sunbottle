@@ -1,0 +1,8 @@
+# Test and tooling dependencies (not installed in the production image).
+-c requirements.txt
+-r requirements.in
+black
+factory_boy
+isort
+pytest
+pytest-django

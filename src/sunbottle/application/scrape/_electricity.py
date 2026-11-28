@@ -2,10 +2,7 @@ import datetime
 import logging
 from typing import Iterable, Optional
 
-from django.conf import settings
 from selenium import webdriver
-from selenium.webdriver.firefox.service import Service as FirefoxService
-from webdriver_manager.firefox import GeckoDriverManager
 
 from sunbottle.data.electricity import models as electricity_models
 from sunbottle.domain.electricity import buysell, consumption, generation
@@ -134,9 +131,9 @@ def _cleanup_browser(browser: webdriver.Firefox) -> None:
 
 
 def _get_browser() -> webdriver.Firefox:
-    service = FirefoxService(executable_path=GeckoDriverManager(path=settings.WEBDRIVER_INSTALL_PATH).install())
-    driver = webdriver.Firefox(service=service)
-    return driver
+    # Selenium Manager finds geckodriver in SE_CACHE_PATH (pre-fetched in the Docker image),
+    # or downloads it there on first use.
+    return webdriver.Firefox()
 
 
 def _date_range(start_date: datetime.date, end_date: datetime.date) -> Iterable[datetime.date]:

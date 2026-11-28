@@ -59,9 +59,7 @@ class SharpConsumptionRetriever(consumption.ConsumptionRetriever):
                     setTimeout(function () {location.replace("A121000000.htm");}, 1);
                 });
             }
-        });""" % date.strftime(
-            "%Y/%m/%d"
-        )
+        });""" % date.strftime("%Y/%m/%d")
         browser.execute_script(select_script)
 
     def _sleep_time(self) -> int:
